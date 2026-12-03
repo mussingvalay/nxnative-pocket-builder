@@ -71,7 +71,7 @@ jobs:
   build:
     # Xcode 27 / iOS 27 SDK: nxnative main uses CMMotionManager.deviceMotionBody
     # (iOS 27); the macos-26 image tops out at Xcode 26.x and cannot compile it
-    runs-on: xcode-27
+    runs-on: xcode-27-xlarge
     timeout-minutes: 360
 
     env:
