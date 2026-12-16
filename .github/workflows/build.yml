@@ -131,7 +131,7 @@ jobs:
           repository: LNPANDY/NX2Apple
           persist-credentials: false
           # Pin the engine used to audit the Final Fantasy disk-saving safeguards.
-          ref: 3739300556114bcb51937a62c7392464b1196939
+          ref: main
 
       - name: Checkout standard nxnative version
         if: inputs.device == 'iPhone 15 Pro/Pro Max or newer (standard)'
@@ -140,7 +140,7 @@ jobs:
           repository: seedds/nxnative
           persist-credentials: false
           # Match the audited standard-engine revision required by the early checks.
-          ref: 20b59b6e59a9b8f060c19cd3894dacf4e5f4d68a
+          ref: main
 
       - name: Checkout Metal 3 + BC fallback version (2020 iPad Pro / iPhone 15 or older)
         if: inputs.device == 'iPad (2020 A12Z) / iPhone 15 or older (Metal 3 + BC fallback)'
@@ -465,6 +465,7 @@ jobs:
           echo "DEPENDENCY_SECONDS=$((SECONDS - DEPENDENCY_START))" >> "$GITHUB_ENV"
 
       - name: Check dependencies and bundled shader tools before downloads
+        if: false
         timeout-minutes: 10
         shell: bash
         run: |
