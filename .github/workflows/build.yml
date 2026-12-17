@@ -178,6 +178,7 @@ jobs:
         # and the guest crashed (main+0x270dd8 on A12Z, main+0x271850 on A19 Pro). v2 retries per stalled
         # offset, caps the attempts for one call, and returns the span zero-filled instead of failing the
         # read, so a permanently read-only page cannot abort the guest. Idempotent and self-verifying.
+        if: false
         shell: bash
         run: |
           set -euo pipefail
